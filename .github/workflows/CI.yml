@@ -1,0 +1,27 @@
+name: Python App CI  # Название нашего pipeline
+
+# Робот будет запускаться при каждом push (отправке кода) в ветку main или master
+on:
+  push:
+    branches: [ "main", "master", "pycharm" ]
+  pull_request:
+    branches: [ "main", "master", "pycharm" ]
+
+jobs:
+  build-and-test:
+    runs-back-on: ubuntu-latest  # Тесты будут запускаться на чистой Linux-машине в облаке GitHub
+
+    steps:
+    # 1. Скачиваем ваш код из репозитория на виртуальную машину GitHub
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    # 2. Поднимаем Docker на виртуальной машине и запускаем сборку нашего Multi-stage Dockerfile
+    - name: Build Docker Image and Run Tests
+      run: |
+        docker build -t salary-app .
+
+    # 3. Дополнительный шаг (опционально): проверка, что собранное приложение работает
+    - name: Test running application
+      run: |
+        docker run --rm salary-app 160 500 10000
