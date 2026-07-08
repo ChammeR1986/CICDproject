@@ -9,7 +9,7 @@ on:
 
 jobs:
   build-and-test:
-    runs-back-on: ubuntu-latest  # Тесты будут запускаться на чистой Linux-машине в облаке GitHub
+    runs-on: ubuntu-latest  # Тесты будут запускаться на чистой Linux-машине в облаке GitHub
 
     steps:
     # 1. Скачиваем ваш код из репозитория на виртуальную машину GitHub
